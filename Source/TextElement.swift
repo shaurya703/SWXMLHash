@@ -38,6 +38,6 @@ public class TextElement: XMLContent {
 extension TextElement: CustomStringConvertible {
     /// The text value for a `TextElement` instance.
     public var description: String {
-        text
+        text.xmlEscapedText
     }
 }

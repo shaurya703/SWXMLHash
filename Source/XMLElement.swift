@@ -152,7 +152,7 @@ extension XMLElement: CustomStringConvertible {
             return xmlReturn.joined()
         }
 
-        return "<\(name)\(attributesString)>\(text)</\(name)>"
+        return "<\(name)\(attributesString)>\(text.xmlEscapedText)</\(name)>"
     }
 }
 

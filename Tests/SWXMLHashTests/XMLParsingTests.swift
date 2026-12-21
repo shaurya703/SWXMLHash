@@ -268,6 +268,27 @@ struct XMLParsingTests {
         #expect(parsed["root"]["foo"].element!.innerXML == "<what id=\"myId\">puppies</what><elems><elem>1</elem><elem>2</elem></elems>")
     }
 
+    @Test
+    func shouldEscapeSpecialCharactersInDescriptionAndInnerXML() {
+        let testXML = "<root><a href=\"x&amp;y=&quot;1&quot;&lt;2&#10;\">1 &lt; 2 &amp; 3 &gt; 2 <![CDATA[<c>]]></a></root>"
+        let parsed = XMLHash.parse(testXML)
+        let expected = "<a href=\"x&amp;y=&quot;1&quot;&lt;2&#10;\">1 &lt; 2 &amp; 3 &gt; 2 &lt;c&gt;</a>"
+
+        #expect(parsed["root"]["a"].description == expected)
+        #expect(parsed["root"].element!.innerXML == expected)
+        #expect(parsed["root"]["a"].element!.text == "1 < 2 & 3 > 2 <c>")
+    }
+
+    @Test
+    func shouldProduceDescriptionThatParsesBackToTheSameContent() {
+        let testXML = "<root><a b=\"&quot;q&quot; &amp; &lt;t&gt;\">&amp;&lt;&gt;&#13;</a></root>"
+        let parsed = XMLHash.parse(testXML)
+        let reparsed = XMLHash.parse(parsed.description)
+
+        #expect(reparsed["root"]["a"].element?.text == "&<>\r")
+        #expect(reparsed["root"]["a"].element?.attribute(by: "b")?.text == "\"q\" & <t>")
+    }
+
     // error handling
 
     @Test

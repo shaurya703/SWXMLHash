@@ -33,6 +33,6 @@ public struct XMLAttribute: Sendable {
 extension XMLAttribute: CustomStringConvertible {
     /// The textual representation of an `XMLAttribute` instance.
     public var description: String {
-        "\(name)=\"\(text)\""
+        "\(name)=\"\(text.xmlEscapedAttributeValue)\""
     }
 }

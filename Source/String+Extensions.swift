@@ -36,4 +36,30 @@ internal extension String {
         }
         return str1 == str2
     }
+
+    /// The string with the characters that cannot appear literally in XML character data escaped.
+    var xmlEscapedText: String {
+        escapingXML(["&": "&amp;", "<": "&lt;", ">": "&gt;", "\r": "&#13;"])
+    }
+
+    /// The string with the characters that cannot appear literally in a double-quoted attribute
+    /// value escaped.
+    var xmlEscapedAttributeValue: String {
+        escapingXML([
+            "&": "&amp;", "<": "&lt;", "\"": "&quot;",
+            "\t": "&#9;", "\n": "&#10;", "\r": "&#13;"
+        ])
+    }
+
+    private func escapingXML(_ replacements: [Unicode.Scalar: String]) -> String {
+        var escaped = ""
+        for scalar in unicodeScalars {
+            if let replacement = replacements[scalar] {
+                escaped += replacement
+            } else {
+                escaped.unicodeScalars.append(scalar)
+            }
+        }
+        return escaped
+    }
 }
